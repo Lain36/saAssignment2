@@ -1,3 +1,3 @@
 
 
-case class Location(var x : float , var y : float )
+case class Location(var x : Float , var y : Float )

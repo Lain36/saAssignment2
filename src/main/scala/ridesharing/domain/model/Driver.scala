@@ -1,0 +1,1 @@
+case class Driver(name: String, id : Int, location : Location  )
