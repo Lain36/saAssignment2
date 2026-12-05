@@ -12,7 +12,7 @@ case class RideRequest(passenger: Passenger, pickup : Location, dropOff : Locati
 
 object PassengerActor : 
     def apply(dispatcher : ActorRef[RideRequest] ) : Behavior[RideRequestReturn] =  Behaviors.setup{context =>
-        dispatcher ! RideRequest(Passenger("test", 2), Location(0.1, 3.4), Location(7.1, 4.2), context.self)
+        dispatcher ! RideRequest(Passenger("test", 2), Location(100, 500), Location(100, 422), context.self)
         Behaviors.receive{(context, message) =>
             message match 
                 case RideComplited(info) =>

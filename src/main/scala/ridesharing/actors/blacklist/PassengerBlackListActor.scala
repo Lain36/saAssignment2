@@ -12,15 +12,12 @@ import akka.actor.typed.scaladsl.ActorContext
 trait BlackListRequest 
 
 
-case class CheckPassenger(passenger : Passenger , replyTo : ActorRef[BlackListReturn] ) extends BlackListRequest
-case class AddPassenger(passenger : Passenger , replyTo : ActorRef[BlackListReturn]) extends BlackListRequest
-case class RemovePassenger(passenger : Passenger, replyTo : ActorRef[BlackListReturn]) extends BlackListRequest
+case class CheckPassenger(passenger : Passenger , replyTo : ActorRef[ResultFragment] ) extends BlackListRequest
+case class AddPassenger(passenger : Passenger , replyTo : ActorRef[ResultFragment]) extends BlackListRequest
+case class RemovePassenger(passenger : Passenger, replyTo : ActorRef[ResultFragment]) extends BlackListRequest
 
 
 
-trait BlackListReturn 
-
-case class CheckResult(value : Boolean) extends BlackListReturn
 
 
 
