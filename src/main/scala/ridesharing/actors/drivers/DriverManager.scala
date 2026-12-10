@@ -16,8 +16,7 @@ class DriverManager(quadDrivers : QuadDrivers) :
     
 
     def reserveClosestDriver(location : Location, rejectedDrivers: Set[Int]) : Option[RegisteredDriver] = 
-        availableDrivers = getAvailableDrivers()
-        closestDriver = quadDrivers.findDriver(location, availableDrivers) match 
+        quadDrivers.findDriver(location, getAvailableDrivers(), rejectedDrivers) match 
             case Some(id) =>
                 updateDriverAvailability(id, Availability.Reserved)
                 getRegisteredDriver(id)
@@ -30,7 +29,8 @@ class DriverManager(quadDrivers : QuadDrivers) :
     def updateDriverAvailability(driverId  : Int, availabilityState : Availability) : Unit =
         getRegisteredDriver(driverId) match
             case None => 
-                new throw IllegalStateException(s"drivers doesn't contains driver with id : ${driverId} ")
+                // new throw IllegalStateException(s"drivers doesn't contains driver with id : ${driverId} ")
+                None
             case Some(registeredDriver) =>
                 registeredDriver.driver.availability = availabilityState
         
@@ -38,7 +38,13 @@ class DriverManager(quadDrivers : QuadDrivers) :
 
 
     def getAvailableDrivers() : Set[Int] = 
-        drivers.filter(registeredDriver => registeredDriver.driver.availability == Availability.available).keySet()
+
+        drivers.iterator.collect{
+            case (id, registeredDriver)  
+                if registeredDriver.driver.availability == Availability.Available => id
+        }.toSet
+        
+        
 
 
 
@@ -53,15 +59,14 @@ class DriverManager(quadDrivers : QuadDrivers) :
                 quadDrivers.insert(registeredDriver.driver.id, registeredDriver.driver.location)
 
 
-    def findClosestDriver(pickup : Location ) : Option[RegisteredDriver] = 
-        var driverID = quadDrivers.findDriver(pickup) 
-        driverID match 
-            case Some(id) =>
-                drivers.get(id)
+    // def findClosestDriver(pickup : Location ) : Option[RegisteredDriver] = 
+    //     quadDrivers.findDriver(pickup) match 
+    //         case Some(id) =>
+    //             drivers.get(id)
 
-            case _ =>
-                println("no driver found")
-                Option.empty
+    //         case _ =>
+    //             println("no driver found")
+    //             Option.empty
 
     def getRegisteredDriver(driverId : Int) : Option[RegisteredDriver] = 
         return drivers.get(driverId)

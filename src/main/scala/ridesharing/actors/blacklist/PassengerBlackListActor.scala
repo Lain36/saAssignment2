@@ -12,10 +12,17 @@ import akka.actor.typed.scaladsl.ActorContext
 trait BlackListRequest 
 
 
-case class CheckPassenger(passenger : Passenger , replyTo : ActorRef[ResultFragment] ) extends BlackListRequest
-case class AddPassenger(passenger : Passenger , replyTo : ActorRef[ResultFragment]) extends BlackListRequest
-case class RemovePassenger(passenger : Passenger, replyTo : ActorRef[ResultFragment]) extends BlackListRequest
+case class CheckPassenger(passengerId : Int , replyTo : ActorRef[BlacklistResponse] ) extends BlackListRequest
+case class AddPassenger(passengerId : Int , replyTo : ActorRef[Command]) extends BlackListRequest
+case class RemovePassenger(passengerId : Int, replyTo : ActorRef[Command]) extends BlackListRequest
 
+
+
+
+
+trait BlacklistResponse
+
+case class CheckResult(passengerId : Int, value : Boolean) extends  BlacklistResponse
 
 
 
@@ -29,9 +36,9 @@ object  PassengerBlackListActor :
 
     private def active(blackListedPassenger : Seq[Int]) : Behavior[BlackListRequest] = Behaviors.receive{(context , message ) =>
         message match 
-            case CheckPassenger(passenger, replyTo) =>
-                println("check Passenger request receive ")
-                replyTo ! CheckResult(blackListedPassenger.contains(passenger.id))
+            case CheckPassenger(passengerId, replyTo) =>
+                context.log.info(s"checkPassenger  id : ${passengerId} receive ")
+                replyTo ! CheckResult(passengerId, blackListedPassenger.contains(passengerId))
                 Behaviors.same
             // case AddPassenger(passenger, replyTo) =>
             //     active(blackListedPassenger :+ passenger.id)

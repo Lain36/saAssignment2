@@ -1,10 +1,10 @@
 import java.lang.reflect.AccessFlag.Location
 
-trait RideRequestReturn 
+// trait RideRequestReturn 
 
-case class RideRejected(reason : String) extends RideRequestReturn
-case class DriverAssigned(driverInfo : String) extends RideRequestReturn
-case class RideComplited(rideInfo : String) extends RideRequestReturn
+// case class RideRejected(reason : String) extends RideRequestReturn
+// case class DriverAssigned(driverInfo : String) extends RideRequestReturn
+// case class RideComplited(rideInfo : String) extends RideRequestReturn
 
 
 

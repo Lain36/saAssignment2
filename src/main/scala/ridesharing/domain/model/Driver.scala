@@ -6,4 +6,4 @@ enum Availability:
   case OnRide
 
 
-case class Driver(name: String, id : Int, location : Location, availability : Availability = Availability.Available )
+case class Driver(name: String, id : Int, var location : Location, var availability : Availability = Availability.Available )
