@@ -177,7 +177,9 @@ class QuadDrivers( val bounds: QuadBounds, capacity: Int, depth: Int,maxDepth: I
     // FIND CLOSEST DRIVER
     // --------------------------------------------------
 
-    def findDriver( pickup: Location, isAvailable: Int => Boolean = _ => true ): Option[Int] =
+    
+
+    def findDriver( pickup: Location, availableDrivers : Set[Int], rejectedDrivers : Set[Int] ): Option[Int] =
 
         var bestDriver: Option[DriverIndex] = None
 
@@ -189,7 +191,7 @@ class QuadDrivers( val bounds: QuadBounds, capacity: Int, depth: Int,maxDepth: I
 
         def considerDriver(candidate: DriverIndex): Unit =
 
-        if isAvailable(candidate.driverId) then
+        if availableDrivers.contains(candidate.driverId) && !rejectedDrivers.contains(candidate.driverId) then
 
             bestDriver match
 

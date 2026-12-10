@@ -9,7 +9,7 @@ import akka.actor.typed.scaladsl.ActorContext
 trait ResultFragment 
 
 case class CheckResult(value : Boolean) extends ResultFragment
-case class RideOfferResult(driver : Driver) extends ResultFragment
+case class RideOfferResult(value : Boolean) extends ResultFragment
 
 
 
@@ -25,6 +25,12 @@ class Dispatcher(context : ActorContext[RideRequest], blackListActor : ActorRef[
         message match 
             case RideRequest(passenger, pickup, dropOff, actor) =>
                 println("ride Request Receive")
+
+
+                // passenger: Passenger, pickup: Location, dropOff: Location, replyTo: ActorRef[RideRequestReturn], blackListActor: ActorRef[BlackListRequest],
+                //   pricingService: ActorRef[PricingRequest], driverManager: DriverManager
+
+
                 val dispatcherAggregator = context.spawnAnonymous(DispatcherAggregator(passenger, pickup, dropOff, actor, driverManager))
                 blackListActor ! CheckPassenger(passenger, dispatcherAggregator)
                 Behaviors.same    
@@ -38,12 +44,15 @@ object DispatcherAggregator:
                 message match 
                     case CheckResult(value) =>
                         println(s"check whether or not passenger present in the blackList : ${value}")
-                        var driver : Option[Driver] = driverManager.findClosestDriver(pickup)
-                        driver match 
-                            case Some(dr) =>
-                                println(s"driver found : name ${dr.name}, id : ${dr.id} ")
+
+                        var driver : Option[RegisteredDriver] = driverManager.findClosestDriver(pickup)
+                        // driver match 
+                        //     case Some(dr) =>
+                        //         println(s"driver found : name ${dr.name}, id : ${dr.id} ")
 
                         replyTo ! RideComplited("ride complited !")
                         Behaviors.stopped
             }          
         }
+
+    
