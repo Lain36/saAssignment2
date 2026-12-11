@@ -1,4 +1,4 @@
-import java.lang.reflect.AccessFlag.Location
+
 
 // trait RideRequestReturn 
 
@@ -24,4 +24,4 @@ enum RideState:
   case Cancelled
   
 
-case class ride(passenger : Passenger, driver : Driver, pickup : Location, dropOff : Location , state:  RideState, fare : Float)
+case class Ride(id: Int, passenger : Passenger, driver : Driver, pickup : Location, dropOff : Location , state:  RideState, fare : Float)

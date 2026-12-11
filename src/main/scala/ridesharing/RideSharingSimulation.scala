@@ -170,9 +170,9 @@ object SimulationPassengerActor:
       passenger: Passenger,
       pickup: Location,
       dropOff: Location,
-      dispatcher: ActorRef[RideRequest],
+      dispatcher: ActorRef[DispatcherProtocol],
       simulation: ActorRef[RideSharingSimulation.Command]
-  ): Behavior[RideRequestReturn] =
+  ): Behavior[PassengerProtocol] =
     Behaviors.setup { context =>
       println(s"[$label] sending request: pickup=$pickup, drop-off=$dropOff")
       dispatcher ! RideRequest(passenger, pickup, dropOff, context.self)

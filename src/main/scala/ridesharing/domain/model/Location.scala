@@ -1,8 +1,8 @@
 
 
 case class Location(var x : Double , var y : Double ) : 
-    def distance(other : Location ) : Doulbe = 
-        dy = (y - other.y).abs
-        dx = (x - other.x).abs
-        sqrt(dx^2 + dy^2)
+    def distance(other : Location ) : Double = 
+        val dy = (y - other.y).abs
+        val dx = (x - other.x).abs
+        math.sqrt(math.pow(dx, 2.0) + math.pow(dy, 2.0))
 

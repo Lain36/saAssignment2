@@ -17,10 +17,7 @@ case class DriverOnTheWay(driver : Driver) extends PassengerProtocol
 case class ConfirmDriverAtPickup(rideId : Int, driverId: Int, replyTo: ActorRef[RideProtocol]) extends  PassengerProtocol
 
 
-trait PickupAnswer 
 
-case class PickupConfirmed(rideId : Int) extends PickupAnswer
-case class PickupRejected(rideId: Int) extends PickupAnswer
 
 
 
@@ -41,6 +38,8 @@ object PassengerActor :
                 case ConfirmDriverAtPickup(rideId, driverId, replyTo) =>
                     context.log.info(s"drive  : ${driverId} has just arrived ")
                     replyTo ! PickupConfirmed(rideId)
+                    Behaviors.same
+                case _ =>
                     Behaviors.same
         }
     }

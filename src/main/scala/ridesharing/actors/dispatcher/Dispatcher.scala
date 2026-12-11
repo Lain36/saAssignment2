@@ -8,7 +8,7 @@ import akka.actor.typed.scaladsl.ActorContext
 
 trait DispatcherProtocol 
 
-case class RideRequest(passenger: Passenger, pickup : Location, dropOff : Location, actor : ActorRef[RideRequestReturn]) extends DispatcherProtocol
+case class RideRequest(passenger: Passenger, pickup : Location, dropOff : Location, actor : ActorRef[PassengerProtocol]) extends DispatcherProtocol
 case class RideStarted(ride : Ride) extends DispatcherProtocol
 case class RideComplited(ride : Ride) extends DispatcherProtocol
 

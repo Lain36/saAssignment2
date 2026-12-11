@@ -64,4 +64,4 @@ class DriverManager(quadDrivers : QuadDrivers) :
 
 
     def updateDriverLocation(driverId: Int, newLocation : Location) : Unit = 
-        quadDrivers.updateDriverLocation(driverId, newLocation) 
+        quadDrivers.updateLocation(driverId, newLocation) 

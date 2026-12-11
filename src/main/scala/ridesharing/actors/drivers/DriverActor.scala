@@ -8,6 +8,8 @@ import akka.actor.typed.scaladsl.ActorContext
 import scala.util.Random
 
 
+import scala.concurrent.duration.DurationInt
+
 
 sealed trait DriverOfferResponse
 
@@ -45,9 +47,11 @@ object DriverActor:
       
       case StartRide(ride, replyTo) =>
         val rideTime = ride.pickup.distance(ride.dropOff)* 5
-        context.setReceiveTimeout(5.seconds, RideFinished(ride, replyTo))
+        // context.setReceiveTimeout(5.seconds, Arrived(ride, replyTo))
+        Behaviors.same
       case Arrived(ride, replyTo) =>
         replyTo ! RideFinished(ride.id)
+        Behaviors.same
         
     }
 
