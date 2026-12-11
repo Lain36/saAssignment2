@@ -15,13 +15,6 @@ case class PricingAnswered(response: PricingResponse) extends Command
 case class DriverAnswered(response: DriverOfferResponse) extends Command
 
 
-sealed trait RideRequestReturn
-
-case class RideAssigned(driver: Driver, fare: Float ) extends RideRequestReturn
-
-case class RideRequestRejected(reason: String) extends RideRequestReturn
-
-
 
 object DispatcherAggregator:
 
@@ -29,7 +22,8 @@ object DispatcherAggregator:
   // Actor creation
   // --------------------------------------------------
 
-  def apply(passenger: Passenger, pickup: Location, dropOff: Location, replyTo: ActorRef[RideRequestReturn], blackListActor: ActorRef[BlackListRequest],
+  def apply(passenger: Passenger, pickup: Location, dropOff: Location, replyTo: ActorRef[PassengerProtocol
+], blackListActor: ActorRef[BlackListRequest],
       pricingService: ActorRef[PricingRequest], driverManager: DriverManager): Behavior[Command] =Behaviors.setup { context =>
       // Create adapters for the service responses.
       val blacklistAdapter = context.messageAdapter[BlacklistResponse](BlacklistAnswered.apply )
@@ -47,7 +41,8 @@ object DispatcherAggregator:
   // Phase 1: Wait for blacklist and pricing responses
   // --------------------------------------------------
 
-  private def waitingForServices(context: ActorContext[Command], passenger: Passenger, pickup: Location, dropOff: Location, replyTo: ActorRef[RideRequestReturn],
+  private def waitingForServices(context: ActorContext[Command], passenger: Passenger, pickup: Location, dropOff: Location, replyTo: ActorRef[PassengerProtocol
+],
       driverManager: DriverManager, blacklistResult: Option[Boolean], fareResult: Option[Float]): Behavior[Command] = Behaviors.receiveMessage {
 
       
@@ -90,8 +85,10 @@ object DispatcherAggregator:
   // Phase 2: Find and offer the ride to the next driver
   // --------------------------------------------------
 
-  private def offerNextDriver(context: ActorContext[Command], passenger: Passenger, pickup: Location, dropOff: Location, fare: Float, 
-  replyTo: ActorRef[RideRequestReturn], driverManager: DriverManager,rejectedDrivers: Set[Int]): Behavior[Command] =
+  private def offerNextDriver(context: ActorContext[Command], passenger: Passenger, pickup: Location, dropOff: Location, fare: Float,
+  replyTo: ActorRef[PassengerProtocol
+
+  ], driverManager: DriverManager,rejectedDrivers: Set[Int]): Behavior[Command] =
     context.log.info(s"offerNextDriver call ; with passenger id : ${passenger.id}")
     driverManager.reserveClosestDriver( pickup,rejectedDrivers) match
       case None =>
@@ -112,7 +109,8 @@ object DispatcherAggregator:
   // Phase 3: Wait for the driver's decision
   // --------------------------------------------------
 
-  private def waitingForDriver(context: ActorContext[Command],passenger: Passenger,pickup: Location,dropOff: Location, fare: Float,replyTo: ActorRef[RideRequestReturn],driverManager: DriverManager,currentDriver: RegisteredDriver,rejectedDrivers: Set[Int]
+  private def waitingForDriver(context: ActorContext[Command],passenger: Passenger,pickup: Location,dropOff: Location, fare: Float,replyTo: ActorRef[PassengerProtocol
+],driverManager: DriverManager,currentDriver: RegisteredDriver,rejectedDrivers: Set[Int]
   ): Behavior[Command] =
 
     Behaviors.receiveMessage {

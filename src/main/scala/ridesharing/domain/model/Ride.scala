@@ -16,4 +16,12 @@ import java.lang.reflect.AccessFlag.Location
 //     private var dropOff : Location
 
 
-    
+enum RideState:
+  case DriverReserved
+  case WaitingConfirmation
+  case InProgress
+  case Complited 
+  case Cancelled
+  
+
+case class ride(passenger : Passenger, driver : Driver, pickup : Location, dropOff : Location , state:  RideState, fare : Float)

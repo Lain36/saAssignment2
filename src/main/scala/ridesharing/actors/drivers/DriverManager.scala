@@ -59,14 +59,9 @@ class DriverManager(quadDrivers : QuadDrivers) :
                 quadDrivers.insert(registeredDriver.driver.id, registeredDriver.driver.location)
 
 
-    // def findClosestDriver(pickup : Location ) : Option[RegisteredDriver] = 
-    //     quadDrivers.findDriver(pickup) match 
-    //         case Some(id) =>
-    //             drivers.get(id)
-
-    //         case _ =>
-    //             println("no driver found")
-    //             Option.empty
-
     def getRegisteredDriver(driverId : Int) : Option[RegisteredDriver] = 
         return drivers.get(driverId)
+
+
+    def updateDriverLocation(driverId: Int, newLocation : Location) : Unit = 
+        quadDrivers.updateDriverLocation(driverId, newLocation) 
